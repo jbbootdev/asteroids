@@ -4,6 +4,8 @@ from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
 import pygame
+import sys
+
 
 def main():
     pygame.init()
@@ -29,6 +31,11 @@ def main():
                 return
 
         updatable.update(delta_time)
+
+        for asteroid in asteroids:
+            if (asteroid.collides_with(player)):
+                print("Game over!")
+                sys.exit()
         
         screen.fill("black")
         
